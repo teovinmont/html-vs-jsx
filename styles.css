@@ -17,7 +17,7 @@
    ============================================ */
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #f7f7f4;   /* Fundo bege bem claro */
+    background-color: #14130f;   /* Fundo quase preto, levemente quente */
     display: flex;               /* Auto layout */
     justify-content: center;     /* Centraliza na horizontal */
     align-items: center;         /* Centraliza na vertical */
@@ -35,7 +35,7 @@ body {
     gap: 24px;                   /* Espaço entre os cards */
     flex-wrap: nowrap;           /* Não quebra para a linha de baixo */
     justify-content: center;
-    align-items: flex-start;     /* Alinha os cards pelo topo */
+    align-items: stretch;     /* Cards com a mesma altura (a do mais alto) */
 }
 
 /* ============================================
@@ -47,11 +47,14 @@ body {
     display: flex;
     flex-direction: column;      /* Itens empilhados */
     min-height: 380px;
-    background-color: #f2f1ed;
-    border-radius: 4px;          /* Cantos levemente arredondados */
+    background-color: #1c1b17;   /* Card um tom acima do fundo */
+    border-radius: 12px;          /* Cantos levemente arredondados */
     padding: 16px;
     width: 320px;
     flex-shrink: 0;              /* Impede o card de encolher */
+    border-width: 1px;           /* Espessura da borda do card */
+    border-color: #33312b;       /* Borda sutil, separa o card do fundo */
+    border-style: solid;
 }
 
 /* Parte de cima do card (título, preço, lista) */
@@ -69,14 +72,14 @@ body {
     font-size: 22px;
     line-height: 28px;
     font-weight: 400;            /* Regular */
-    color: #26251e;              /* Quase preto */
+    color: #f2f1ed;              /* Quase branco */
     margin-bottom: 8px;
 }
 
 /* Linha do preço: alinha valor e período pela base do texto */
 .card-price {
     font-size: 20px;
-    color: rgba(38, 37, 30, 0.5);   /* Cor do texto com 50% de opacidade */
+    color: rgba(242, 241, 237, 0.5);   /* Texto claro com 50% de opacidade */
     display: inline-flex;
     align-items: baseline;
 }
@@ -85,13 +88,13 @@ body {
 .card-price-amount {
     font-size: 22px;
     font-weight: 400;
-    color: rgba(38, 37, 30, 0.5);
+    color: rgba(242, 241, 237, 0.5);
 }
 
 /* Período do preço (ex: "/mo.") — menor que o valor */
 .card-price-period {
     font-size: 14px;
-    color: rgba(38, 37, 30, 0.5);
+    color: rgba(242, 241, 237, 0.5);
 }
 
 /* ============================================
@@ -106,7 +109,7 @@ body {
 /* Texto de introdução (ex: "Includes:") */
 .includes-text {
     font-size: 16px;
-    color: rgba(38, 37, 30, 0.5);
+    color: rgba(242, 241, 237, 0.5);
     margin: 16px 0px;            /* 16px em cima e embaixo */
 }
 
@@ -122,12 +125,12 @@ body {
     align-items: center;
     margin-bottom: 8px;
     font-size: 16px;
-    color: #26251e;
+    color: #f2f1ed;
 }
 
 /* Ícone ✓ antes de cada benefício */
 .checkmark {
-    color: #26251e;
+    color: #f2f1ed;
     font-size: 14px;
     margin-right: 10px;          /* Espaço entre ícone e texto */
     font-weight: 400;
@@ -137,52 +140,63 @@ body {
    BOTÕES
    ============================================ */
 
-/* Botão base (variante secundária, cinza claro).
+/* Botão base (variante secundária, cinza escuro).
    margin-top: auto empurra o botão para o rodapé do card. */
 .download-button {
     margin-top: auto;
     width: fit-content;          /* Largura se ajusta ao texto (hug) */
-    background-color: #e6e5e0;
+    background-color: #2a2924;
     border: none;
     border-radius: 999px;        /* Formato pílula */
     padding: 14px 24px;          /* 14px vertical, 24px horizontal */
     font-size: 16px;
     font-weight: 500;            /* Medium */
-    color: #333;
+    color: #f2f1ed;
     cursor: pointer;             /* Mãozinha ao passar o mouse */
     transition: background-color 0.2s ease;   /* Troca de cor suave */
 }
 
 /* Estado hover (mouse em cima) */
 .download-button:hover {
-    background-color: #D8D6CE;
+    background-color: #36342e;
 }
 
 /* Estado pressed (clicando) */
 .download-button:active {
-    background-color: #D8D6CE;
+    background-color: #36342e;
 }
 
-/* Variante primária: botão preto com texto branco */
+/* Variante primária: botão claro com texto escuro (invertido no dark mode) */
 .download-button.primary {
-    background-color: #111;
-    color: #fff;
+    background-color: #f2f1ed;
+    color: #14130f;
 }
 
 /* Primária — hover */
 .download-button.primary:hover {
-    background-color: #333;
+    background-color: #d8d6ce;
 }
 
 /* Primária — pressed */
 .download-button.primary:active {
-    background-color: #333;
+    background-color: #d8d6ce;
+}
+
+.download-button.tertiary {
+    background-color: transparent;
+    color: #f2f1ed;
+    border: 1px solid #f2f1ed;
+}
+
+.download-button.tertiary:hover {
+    background-color: #f2f1ed;
+    color: #14130f;
 }
 
 /* ============================================
    ETIQUETA DO TOPO
    Selo fixo no topo da tela, centralizado,
-   com fundo branco e sombra suave.
+   com fundo escuro, borda sutil e sombra.
    ============================================ */
 .page-label {
     position: fixed;             /* Fica parado mesmo rolando a página */
@@ -190,14 +204,14 @@ body {
     left: 50%;
     transform: translateX(-50%); /* Truque para centralizar na horizontal */
     font-size: 14px;
-    color: #666;
-    background: #fff;
+    color: #9a988f;
+    background: #1c1b17;
+    border: 1px solid #33312b;
     padding: 8px 16px;
     border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);   /* Sombra: x 0, y 2, blur 8, 8% preto */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);    /* Sombra: x 0, y 2, blur 8, 40% preto */
 }
 
 /* Texto em negrito dentro da etiqueta */
 .page-label strong {
-    color: #333;
-}
+    color: #f2f1ed;
