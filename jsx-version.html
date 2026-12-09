@@ -55,23 +55,47 @@
             // These objects hold all the content for each pricing card
             const hobbyPlan = {
                 title: 'Hobby',
-                price: 'Free',
-                includesText: 'Includes:',
-                features: ['No credit card required', 'Limited Agent requests', 'Limited Tab completions'],
-                buttonText: 'Download',
-                buttonVariant: 'secondary',
+                price: 'Grátis',
+                includesText: 'Inclui:',
+                features: [
+                    'Sem cartão de crédito',
+                    'Requisições limitadas ao Agent',
+                    'Autocompletar com Tab limitado',
+                    'Um pouco de cerveja',
+                ],
+                buttonText: 'Baixar',
+                buttonVariant: 'tertiary',
             };
             const proPlan = {
                 title: 'Pro',
-                price: '$20/mo.',
-                includesText: 'Everything in Hobby, plus:',
+                price: '$20/mês',
+                includesText: 'Tudo do Hobby, e mais:',
                 features: [
-                    'Extended limits on Agent',
-                    'Unlimited Tab completions',
-                    'Background Agents',
-                    'Maximum context windows',
+                    'Limites estendidos no Agent',
+                    'Autocompletar com Tab ilimitado',
+                    'Agents em segundo plano',
+                    'Janelas de contexto máximas',
+                    'Mais cerveja',
+                    'Menos estresse'
                 ],
-                buttonText: 'Get Pro',
+                buttonText: 'Assinar Pro',
+                buttonVariant: 'secondary',
+            };
+            const enterprisePlan = {
+                title: 'Enterprise',
+                price: '$50/mês',
+                includesText: 'Tudo do Pro, e mais:',
+                features: [
+                    'Suporte dedicado',
+                    'Integrações personalizadas',
+                    'Análises avançadas',
+                    'Prioridade em pedidos de funcionalidades',
+                    'Ainda mais cerveja',
+                    'Ainda menos estresse',
+                    'E depois mais cerveja',
+                    'E um guaxinim...'
+                ],
+                buttonText: 'Falar com vendas',
                 buttonVariant: 'primary',
             };
 
@@ -81,9 +105,10 @@
                     <p className="page-label"><strong>JSX version</strong> — same UI, built with components</p>
                     <div className="cards-container">
                         {/* The spread operator {...hobbyPlan} passes all object properties as individual props */}
-                        {/* This is the same as writing: title="Hobby" price="Free" includesText="Includes:" etc. */}
+                        {/* This is the same as writing: title="Hobby" price="Grátis" includesText="Inclui:" etc. */}
                         <PricingCard {...hobbyPlan} />
                         <PricingCard {...proPlan} />
+                        <PricingCard {...enterprisePlan} />
                     </div>
                 </>
             );
