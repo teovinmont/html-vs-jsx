@@ -1,85 +1,122 @@
+/* ============================================
+   RESET
+   Zera margens e espaçamentos padrão do navegador.
+   box-sizing: o padding fica DENTRO da largura
+   (igual ao comportamento do Figma).
+   ============================================ */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* ============================================
+   PÁGINA
+   Fonte, cor de fundo e centralização
+   do conteúdo no meio da tela.
+   ============================================ */
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #f7f7f4;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
+    background-color: #f7f7f4;   /* Fundo bege bem claro */
+    display: flex;               /* Auto layout */
+    justify-content: center;     /* Centraliza na horizontal */
+    align-items: center;         /* Centraliza na vertical */
+    min-height: 100vh;           /* Ocupa no mínimo a altura toda da tela */
     padding: 20px;
 }
 
+/* ============================================
+   CONTAINER DOS CARDS
+   Auto layout horizontal com 24px entre os cards.
+   ============================================ */
 .cards-container {
     display: flex;
-    flex-direction: row;
-    gap: 24px;
-    flex-wrap: nowrap;
+    flex-direction: row;         /* Cards lado a lado */
+    gap: 24px;                   /* Espaço entre os cards */
+    flex-wrap: nowrap;           /* Não quebra para a linha de baixo */
     justify-content: center;
-    align-items: flex-start;
+    align-items: flex-start;     /* Alinha os cards pelo topo */
 }
 
+/* ============================================
+   CARD
+   Caixa de cada plano. Auto layout vertical,
+   largura fixa de 320px e altura mínima de 380px.
+   ============================================ */
 .card {
     display: flex;
-    flex-direction: column;
+    flex-direction: column;      /* Itens empilhados */
     min-height: 380px;
     background-color: #f2f1ed;
-    border-radius: 4px;
+    border-radius: 4px;          /* Cantos levemente arredondados */
     padding: 16px;
     width: 320px;
-    flex-shrink: 0;
+    flex-shrink: 0;              /* Impede o card de encolher */
 }
 
+/* Parte de cima do card (título, preço, lista) */
 .card-top {
     display: flex;
     flex-direction: column;
 }
 
+/* ============================================
+   TIPOGRAFIA DO CARD
+   ============================================ */
+
+/* Nome do plano (ex: "Hobby", "Pro") */
 .card-title {
     font-size: 22px;
     line-height: 28px;
-    font-weight: 400;
-    color: #26251e;
+    font-weight: 400;            /* Regular */
+    color: #26251e;              /* Quase preto */
     margin-bottom: 8px;
 }
 
+/* Linha do preço: alinha valor e período pela base do texto */
 .card-price {
     font-size: 20px;
-    color: rgba(38, 37, 30, 0.5);
+    color: rgba(38, 37, 30, 0.5);   /* Cor do texto com 50% de opacidade */
     display: inline-flex;
     align-items: baseline;
 }
 
+/* Valor do preço (ex: "$20", "Free") */
 .card-price-amount {
     font-size: 22px;
     font-weight: 400;
     color: rgba(38, 37, 30, 0.5);
 }
 
+/* Período do preço (ex: "/mo.") — menor que o valor */
 .card-price-period {
     font-size: 14px;
     color: rgba(38, 37, 30, 0.5);
 }
 
+/* ============================================
+   LISTA DE BENEFÍCIOS
+   ============================================ */
+
+/* Bloco da lista — 32px de respiro antes do botão */
 .card-content {
     margin-bottom: 32px;
 }
 
+/* Texto de introdução (ex: "Includes:") */
 .includes-text {
     font-size: 16px;
     color: rgba(38, 37, 30, 0.5);
-    margin: 16px 0px;
+    margin: 16px 0px;            /* 16px em cima e embaixo */
 }
 
+/* Lista sem bolinhas padrão do navegador */
 .features-list {
     list-style: none;
     padding: 0;
 }
 
+/* Cada item: ícone + texto alinhados no centro, 8px entre itens */
 .features-list li {
     display: flex;
     align-items: center;
@@ -88,61 +125,79 @@ body {
     color: #26251e;
 }
 
+/* Ícone ✓ antes de cada benefício */
 .checkmark {
     color: #26251e;
     font-size: 14px;
-    margin-right: 10px;
+    margin-right: 10px;          /* Espaço entre ícone e texto */
     font-weight: 400;
 }
 
+/* ============================================
+   BOTÕES
+   ============================================ */
+
+/* Botão base (variante secundária, cinza claro).
+   margin-top: auto empurra o botão para o rodapé do card. */
 .download-button {
     margin-top: auto;
-    width: fit-content;
+    width: fit-content;          /* Largura se ajusta ao texto (hug) */
     background-color: #e6e5e0;
     border: none;
-    border-radius: 999px;
-    padding: 14px 24px;
+    border-radius: 999px;        /* Formato pílula */
+    padding: 14px 24px;          /* 14px vertical, 24px horizontal */
     font-size: 16px;
-    font-weight: 500;
+    font-weight: 500;            /* Medium */
     color: #333;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
+    cursor: pointer;             /* Mãozinha ao passar o mouse */
+    transition: background-color 0.2s ease;   /* Troca de cor suave */
 }
 
+/* Estado hover (mouse em cima) */
 .download-button:hover {
     background-color: #D8D6CE;
 }
 
+/* Estado pressed (clicando) */
 .download-button:active {
     background-color: #D8D6CE;
 }
 
+/* Variante primária: botão preto com texto branco */
 .download-button.primary {
     background-color: #111;
     color: #fff;
 }
 
+/* Primária — hover */
 .download-button.primary:hover {
     background-color: #333;
 }
 
+/* Primária — pressed */
 .download-button.primary:active {
     background-color: #333;
 }
 
+/* ============================================
+   ETIQUETA DO TOPO
+   Selo fixo no topo da tela, centralizado,
+   com fundo branco e sombra suave.
+   ============================================ */
 .page-label {
-    position: fixed;
+    position: fixed;             /* Fica parado mesmo rolando a página */
     top: 16px;
     left: 50%;
-    transform: translateX(-50%);
+    transform: translateX(-50%); /* Truque para centralizar na horizontal */
     font-size: 14px;
     color: #666;
     background: #fff;
     padding: 8px 16px;
     border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);   /* Sombra: x 0, y 2, blur 8, 8% preto */
 }
 
+/* Texto em negrito dentro da etiqueta */
 .page-label strong {
     color: #333;
 }

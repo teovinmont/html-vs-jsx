@@ -1,26 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- HEAD: configurações da página (não aparecem na tela) -->
 <head>
     <meta charset="UTF-8">
+    <!-- Faz a página se adaptar a telas de celular -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Texto que aparece na aba do navegador -->
     <title>Pricing Plans — HTML version</title>
+    <!-- Carrega a fonte Inter do Google Fonts (pesos 400 a 700) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Liga este HTML ao arquivo de estilos (cores, tamanhos, espaçamentos) -->
     <link rel="stylesheet" href="styles.css">
 </head>
+
+<!-- BODY: tudo o que aparece na tela -->
 <body>
+    <!-- Etiqueta fixa no topo indicando qual versão está sendo vista -->
     <p class="page-label"><strong>HTML version</strong> — static markup</p>
+
+    <!-- Container que coloca os cards lado a lado -->
     <div class="cards-container">
+
+        <!-- ===== CARD 1: Plano Hobby (gratuito) ===== -->
         <div class="card">
+            <!-- Parte de cima do card: título, preço e benefícios -->
             <div class="card-top">
+                <!-- Nome do plano -->
                 <h3 class="card-title">Hobby</h3>
+                <!-- Preço -->
                 <p class="card-price">
                     <span class="card-price-amount">Free</span>
                 </p>
+                <!-- Lista de benefícios do plano -->
                 <div class="card-content">
                     <p class="includes-text">Includes:</p>
                     <ul class="features-list">
+                        <!-- Cada <li> é um item da lista, com ícone ✓ + texto -->
                         <li>
                             <span class="checkmark">✓</span>
                             No credit card required
@@ -36,15 +53,21 @@
                     </ul>
                 </div>
             </div>
+            <!-- Botão secundário (cinza claro), fica sempre no rodapé do card -->
             <button class="download-button secondary">Download</button>
         </div>
+
+        <!-- ===== CARD 2: Plano Pro (pago) ===== -->
         <div class="card">
             <div class="card-top">
+                <!-- Nome do plano -->
                 <h3 class="card-title">Pro</h3>
+                <!-- Preço: valor + período (/mo.) em tamanho menor -->
                 <p class="card-price">
                     <span class="card-price-amount">$20</span>
                     <span class="card-price-period">/mo.</span>
                 </p>
+                <!-- Lista de benefícios do plano -->
                 <div class="card-content">
                     <p class="includes-text">Everything in Hobby, plus:</p>
                     <ul class="features-list">
@@ -67,8 +90,44 @@
                     </ul>
                 </div>
             </div>
+            <!-- Botão primário (preto), destaca a ação principal -->
             <button class="download-button primary">Get Pro</button>
         </div>
+        <!-- ===== CARD 3: Plano Enterprise (pago) ===== -->
+        <div class="card">
+            <div class="card-top">
+                <!-- Nome do plano -->
+                <h3 class="card-title">Enterprise</h3>
+                <!-- Preço: valor + período (/mo.) em tamanho menor -->
+                <p class="card-price">
+                    <span class="card-price-amount">$50</span>
+                    <span class="card-price-period">/mo.</span>
+                </p>
+                <!-- Lista de benefícios do plano -->
+                <div class="card-content">
+                    <p class="includes-text">Everything in Pro, plus:</p>
+                    <ul class="features-list">
+                        <li>
+                            <span class="checkmark">✓</span>
+                            Dedicated support
+                        </li>
+                        <li>
+                            <span class="checkmark">✓</span>
+                            Custom integrations
+                        </li>
+                        <li>
+                            <span class="checkmark">✓</span>
+                            Advanced analytics
+                        </li>
+                        <li>
+                            <span class="checkmark">✓</span>
+                            Priority feature requests
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Botão primário (preto), destaca a ação principal -->
+            <button class="download-button primary">Contact Sales</button>
     </div>
 </body>
 </html>
